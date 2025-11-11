@@ -1,6 +1,8 @@
 package AVL;
 import java.util.Comparator;
 
+import List.LinkedList;
+
 public class AVL<E extends Comparable<E>> implements AVLTDA<E> {
 	private final Comparator<E> comp;
     private NodoAVL<E> root;
@@ -137,6 +139,21 @@ public class AVL<E extends Comparable<E>> implements AVLTDA<E> {
         while (current.left != null) current = current.left;
         return current;
     }
+     
+      public LinkedList<E> crearListaOrdenada() {
+          LinkedList<E> lista = new LinkedList<E>();
+          crearListaOrdenada(root, lista);
+          return lista;
+      }
+      
+      private void crearListaOrdenada(NodoAVL<E> node, LinkedList<E> lista) {
+          if (node == null) {
+              return;
+          }
+          crearListaOrdenada(node.left, lista);
+          lista.addLast(node.data);
+          crearListaOrdenada(node.right, lista);
+      }
     
     public String toString() {
     	String salida=inOrderTraversalString(root);

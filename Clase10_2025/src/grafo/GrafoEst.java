@@ -71,4 +71,28 @@ public class GrafoEst<E> implements GrafoTDA<E> {
 		int d = vert2Indice(v2);
 		return mAdy[o][d];
 	}
+	
+	public LinkedList<E> dfs(E origen) {
+		if (origen == null) {
+			throw new IllegalArgumentException("El vértice de origen no puede ser nulo");
+		}
+		int indiceOrigen = vert2Indice(origen);
+		if (indiceOrigen >= cantNodos || !etiqs[indiceOrigen].equals(origen)) {
+			throw new IllegalArgumentException("El vértice indicado no pertenece al grafo");
+		}
+		boolean[] visitados = new boolean[cantNodos];
+		LinkedList<E> recorrido = new LinkedList<E>();
+		dfsDesdeIndice(indiceOrigen, visitados, recorrido);
+		return recorrido;
+	}
+	
+	private void dfsDesdeIndice(int indice, boolean[] visitados, LinkedList<E> recorrido) {
+		visitados[indice] = true;
+		recorrido.addLast(etiqs[indice]);
+		for (int j = 0; j < cantNodos; j++) {
+			if (mAdy[indice][j] != 0 && !visitados[j]) {
+				dfsDesdeIndice(j, visitados, recorrido);
+			}
+		}
+	}
 }
